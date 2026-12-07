@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "plane-agy"
+version = "0.1.0"
+description = "Zero-dependency multi-workspace Plane Community Edition & Cloud MCP server and Antigravity plugin."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Hokanosekai" }]
+keywords = ["plane", "plane-ce", "mcp", "model-context-protocol", "antigravity", "plugin"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/hokanosekai/plane-agy"
+Repository = "https://github.com/hokanosekai/plane-agy"
+
+[project.scripts]
+plane-agy-mcp = "plane_mcp:main"
+
+[tool.setuptools]
+package-dir = { "" = "server" }
+py-modules = ["plane_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["server"]

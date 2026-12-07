@@ -1,0 +1,21 @@
+{
+  "name": "plane",
+  "displayName": "Plane",
+  "version": "0.1.0",
+  "description": "Zero-dependency multi-workspace Plane Community Edition & Cloud integration: browse, search, create, and update projects, work items, cycles, modules, labels, comments, and intake queues.",
+  "author": {
+    "name": "Hokanosekai",
+    "url": "https://github.com/hokanosekai"
+  },
+  "homepage": "https://github.com/hokanosekai/plane-agy",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hokanosekai/plane-agy"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "List my Plane workspaces and active projects",
+    "Summarize open work items by priority and state in a project",
+    "Create a new work item in Plane with appropriate priority, state, and labels"
+  ]
+}

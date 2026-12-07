@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "plane-mcp": {
+      "command": "python3",
+      "args": [
+        "${PLUGIN_ROOT}/server/plane_mcp.py",
+        "--data-dir=${PLUGIN_DATA}"
+      ]
+    }
+  }
+}

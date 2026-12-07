@@ -1,0 +1,6 @@
+{
+  "base_url": "https://plane.example.com",
+  "workspaces": ["personal", "work"],
+  "default_workspace": "",
+  "timeout": 30
+}
