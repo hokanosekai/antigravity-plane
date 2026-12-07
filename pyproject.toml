@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "plane-agy"
+name = "antigravity-plane"
 version = "0.1.0"
 description = "Zero-dependency multi-workspace Plane Community Edition & Cloud MCP server and Antigravity plugin."
 readme = "README.md"
@@ -23,11 +23,11 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/hokanosekai/plane-agy"
-Repository = "https://github.com/hokanosekai/plane-agy"
+Homepage = "https://github.com/hokanosekai/antigravity-plane"
+Repository = "https://github.com/hokanosekai/antigravity-plane"
 
 [project.scripts]
-plane-agy-mcp = "plane_mcp:main"
+antigravity-plane-mcp = "plane_mcp:main"
 
 [tool.setuptools]
 package-dir = { "" = "server" }

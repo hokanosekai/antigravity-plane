@@ -19,7 +19,7 @@ Configuration resolution (highest precedence first):
   2. Config JSON file (first existing file):
        - --config <path> or $PLANE_CONFIG
        - <data-dir>/config.json (when --data-dir is passed, e.g. ${PLUGIN_DATA})
-       - $XDG_CONFIG_HOME/plane-agy/config.json (or ~/.config/plane-agy/config.json)
+       - $XDG_CONFIG_HOME/antigravity-plane/config.json (or ~/.config/antigravity-plane/config.json)
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-SERVER_NAME = "plane-agy-mcp"
+SERVER_NAME = "antigravity-plane-mcp"
 SERVER_VERSION = "0.1.0"
 DEFAULT_CLOUD_API_URL = "https://api.plane.so"
 DEFAULT_CLOUD_WEB_URL = "https://app.plane.so"
@@ -77,7 +77,7 @@ def _candidate_config_paths(config_path: str | None = None, data_dir: str | None
         paths.append(Path(data_dir).expanduser() / "config.json")
     xdg = os.environ.get("XDG_CONFIG_HOME", "").strip()
     xdg_base = Path(xdg).expanduser() if xdg else Path.home() / ".config"
-    paths.append(xdg_base / "plane-agy" / "config.json")
+    paths.append(xdg_base / "antigravity-plane" / "config.json")
     return paths
 
 
@@ -171,7 +171,7 @@ class PlaneClient:
             raise PlaneAPIError(
                 401,
                 "PLANE_API_KEY is not configured. Export PLANE_API_KEY in your environment "
-                "or set 'api_key' in your plane-agy config.json.",
+                "or set 'api_key' in your antigravity-plane config.json.",
             )
         return self.api_key
 
@@ -1666,7 +1666,7 @@ def run_stdio_server(client: PlaneClient) -> None:
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        prog="plane-agy-mcp",
+        prog="antigravity-plane-mcp",
         description="Zero-dependency multi-workspace Plane CE & Cloud MCP server (stdio).",
     )
     parser.add_argument("--config", help="Path to JSON config file (overrides default search paths).")

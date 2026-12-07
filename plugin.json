@@ -7,10 +7,10 @@
     "name": "Hokanosekai",
     "url": "https://github.com/hokanosekai"
   },
-  "homepage": "https://github.com/hokanosekai/plane-agy",
+  "homepage": "https://github.com/hokanosekai/antigravity-plane",
   "repository": {
     "type": "git",
-    "url": "https://github.com/hokanosekai/plane-agy"
+    "url": "https://github.com/hokanosekai/antigravity-plane"
   },
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

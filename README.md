@@ -1,4 +1,4 @@
-# plane-agy
+# antigravity-plane
 
 Zero-dependency, multi-workspace **Plane Community Edition & Plane Cloud** MCP server and native **Antigravity** plugin.
 
@@ -26,7 +26,7 @@ In your Plane instance, go to **Workspace Settings → API Tokens** (or your acc
 Clone (or symlink) this repository into Antigravity's global plugins directory:
 
 ```bash
-git clone https://github.com/hokanosekai/plane-agy.git ~/.gemini/config/plugins/plane
+git clone https://github.com/hokanosekai/antigravity-plane.git ~/.gemini/config/plugins/plane
 ```
 
 Then configure your instance using **either** environment variables **or** a persistent per-plugin `config.json` (kept outside the repo so `git pull` never touches your settings):
@@ -73,7 +73,7 @@ Via `uvx` directly from Git:
   "mcpServers": {
     "plane": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/hokanosekai/plane-agy.git", "plane-agy-mcp"],
+      "args": ["--from", "git+https://github.com/hokanosekai/antigravity-plane.git", "antigravity-plane-mcp"],
       "env": {
         "PLANE_BASE_URL": "https://plane.example.com",
         "PLANE_API_KEY": "plane_api_...",
@@ -91,7 +91,7 @@ Or directly with `python3` from a local clone:
   "mcpServers": {
     "plane": {
       "command": "python3",
-      "args": ["/path/to/plane-agy/server/plane_mcp.py"],
+      "args": ["/path/to/antigravity-plane/server/plane_mcp.py"],
       "env": {
         "PLANE_BASE_URL": "https://plane.example.com",
         "PLANE_API_KEY": "plane_api_...",
@@ -111,7 +111,7 @@ Settings are resolved in order (highest priority first):
 1. **Environment variables**
 2. **`--config <path>`** or **`$PLANE_CONFIG`**
 3. **`<--data-dir>/config.json`** (Antigravity passes `--data-dir=${PLUGIN_DATA}` automatically)
-4. **`$XDG_CONFIG_HOME/plane-agy/config.json`** (defaults to `~/.config/plane-agy/config.json`)
+4. **`$XDG_CONFIG_HOME/antigravity-plane/config.json`** (defaults to `~/.config/antigravity-plane/config.json`)
 
 | Env Variable | `config.json` key | Default | Description |
 | :--- | :--- | :--- | :--- |
