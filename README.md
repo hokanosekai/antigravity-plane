@@ -2,36 +2,81 @@
 
 Zero-dependency, multi-workspace **Plane Community Edition & Plane Cloud** MCP server and native **Antigravity** plugin.
 
-Built directly against Plane's `/api/v1/` REST API using only the Python 3.10+ standard library — instant startup, no external dependencies, no Cloud-only 404 crashes on self-hosted Community Edition, and seamless support for multiple workspaces in a single server.
+Built directly against Plane's `/api/v1/` REST API using only the Python 3.10+ standard library — instant startup, zero external runtime dependencies, no Cloud-only 404 crashes on self-hosted Community Edition, and seamless support for multiple workspaces in a single server.
 
 ## Features
 
-- **Native Antigravity plugin**: ships `plugin.json`, portable `mcp_config.json` (`${PLUGIN_ROOT}` / `${PLUGIN_DATA}`), `plane-workflow` skill, always-on `AGENTS.md` rules, and a vector SVG icon.
-- **Standalone MCP server**: also works with Claude Code, Claude Desktop, Cursor, or any MCP-compatible stdio client (`uvx` or `python3`).
-- **Multi-workspace**: work across as many Plane workspaces as you want (`personal`, `work`, etc.) without spawning duplicate MCP servers.
-- **Plane CE friendly**: targets verified `/api/v1/` routes with automatic fallbacks for work-item key lookups (`APP-42`) and workspace search when newer Cloud-only endpoints return `404`.
-- **Ergonomic resolution**: pass human-readable project identifiers (`APP`), issue keys (`APP-42`), state names (`"In Progress"`), label names (`"bug"`), and member names/emails instead of raw UUIDs.
-- **Zero runtime dependencies**: pure Python 3.10+ stdlib.
+- **Native Antigravity plugin:** ships `plugin.json`, `mcp_config.json`, `skills/`, `rules/`, and `assets/` at the repository root — ready for `agy plugin install`.
+- **Standalone MCP server:** works with Claude Code, Claude Desktop, Cursor, or any MCP-compatible stdio client via `uvx` or `uv tool install`.
+- **Multi-workspace:** work across multiple Plane workspaces (`personal`, `work`, etc.) without spawning duplicate MCP servers.
+- **Plane CE friendly:** targets verified `/api/v1/` routes with automatic fallbacks for work-item key lookups (`APP-42`) and workspace search when newer Cloud-only endpoints return `404`.
+- **Ergonomic resolution:** pass human-readable project identifiers (`APP`), issue keys (`APP-42`), state names (`"In Progress"`), label names (`"bug"`), and member names/emails instead of raw UUIDs.
+- **Zero mandatory runtime dependencies:** pure Python 3.10+ stdlib.
 
 ---
 
-## Quick Start
+## Installation
 
-### 1. Generate a Plane API Token
+### Run directly with `uvx`
 
-In your Plane instance, go to **Workspace Settings → API Tokens** (or your account settings) and create a Personal Access Token.
+```bash
+uvx --from git+https://github.com/hokanosekai/antigravity-plane antigravity-plane-mcp
+```
 
-### 2. Install as an Antigravity Plugin
+### Install globally with `uv tool install`
 
-Clone (or symlink) this repository into Antigravity's global plugins directory:
+```bash
+uv tool install git+https://github.com/hokanosekai/antigravity-plane
+```
+
+### Editable local install (for development)
+
+```bash
+git clone https://github.com/hokanosekai/antigravity-plane.git
+cd antigravity-plane
+uv tool install --editable .
+```
+
+---
+
+## Antigravity Plugin Installation
+
+This repository is itself a ready-to-install Antigravity plugin (`plugin.json`, `mcp_config.json`, `skills/`, `rules/`, and `assets/` live at the repository root).
+
+### Direct install from GitHub (recommended)
+
+Install directly with the Antigravity CLI:
+
+```bash
+agy plugin install https://github.com/hokanosekai/antigravity-plane
+```
+
+Or clone directly into your global Antigravity plugins directory:
 
 ```bash
 git clone https://github.com/hokanosekai/antigravity-plane.git ~/.gemini/config/plugins/plane
 ```
 
-Then configure your instance using **either** environment variables **or** a persistent per-plugin `config.json` (kept outside the repo so `git pull` never touches your settings):
+The default root [`mcp_config.json`](mcp_config.json) runs `antigravity-plane-mcp` via `uvx --from git+https://github.com/hokanosekai/antigravity-plane antigravity-plane-mcp --data-dir=${PLUGIN_DATA}` with zero separate Python installation.
 
-**Option A — Environment variables (recommended for `PLANE_API_KEY`):**
+### Local development / custom launcher install
+
+If you want faster startup (via an installed binary) or machine-local `mcp_config.json` overrides without dirtying the git checkout:
+
+```bash
+uv tool install --editable .
+make install-antigravity-plugin
+```
+
+Then edit `~/.gemini/config/plugins/plane/mcp_config.json` (subsequent `make install-antigravity-plugin` runs preserve an existing `mcp_config.json`).
+
+---
+
+## Configuring Your Plane Instance
+
+Generate a Personal Access Token in Plane (**Workspace Settings → API Tokens**), then configure your instance using **either** environment variables **or** a persistent JSON config file:
+
+### Option A — Environment variables (recommended for `PLANE_API_KEY`)
 
 ```bash
 export PLANE_BASE_URL="https://plane.example.com"   # omit for Plane Cloud (https://api.plane.so)
@@ -39,11 +84,11 @@ export PLANE_API_KEY="plane_api_..."
 export PLANE_WORKSPACES="personal,work"             # or PLANE_WORKSPACE_SLUG="personal"
 ```
 
-**Option B — Persistent config file (`~/.gemini/antigravity/plugin_data/plane/config.json`):**
+### Option B — Persistent config file (`~/.gemini/antigravity/plugin_data/plane/config.json`)
 
 ```bash
 mkdir -p ~/.gemini/antigravity/plugin_data/plane
-cp ~/.gemini/config/plugins/plane/config.example.json ~/.gemini/antigravity/plugin_data/plane/config.json
+cp config.example.json ~/.gemini/antigravity/plugin_data/plane/config.json
 ```
 
 ```json
@@ -56,24 +101,23 @@ cp ~/.gemini/config/plugins/plane/config.example.json ~/.gemini/antigravity/plug
 
 > Keep `PLANE_API_KEY` in your shell environment rather than in `config.json` whenever possible. If you do store `"api_key"` in `config.json`, restrict permissions with `chmod 600`.
 
-Verify connectivity anytime with:
+Verify connectivity anytime:
 
 ```bash
-python3 ~/.gemini/config/plugins/plane/server/plane_mcp.py --data-dir ~/.gemini/antigravity/plugin_data/plane --check
+antigravity-plane-mcp --data-dir ~/.gemini/antigravity/plugin_data/plane --check
 ```
 
 ---
 
-### 3. Use as a Standalone MCP Server (Claude Code / Claude Desktop / Cursor)
+## Generic MCP Client Configuration
 
-Via `uvx` directly from Git:
+Add `antigravity-plane-mcp` to any stdio MCP client (`mcp_config.json`, Claude Desktop, Claude Code, Cursor). Pointing `command` at an installed `antigravity-plane-mcp` binary avoids package-manager output ever touching stdout:
 
 ```json
 {
   "mcpServers": {
     "plane": {
-      "command": "uvx",
-      "args": ["--from", "git+https://github.com/hokanosekai/antigravity-plane.git", "antigravity-plane-mcp"],
+      "command": "antigravity-plane-mcp",
       "env": {
         "PLANE_BASE_URL": "https://plane.example.com",
         "PLANE_API_KEY": "plane_api_...",
@@ -84,14 +128,18 @@ Via `uvx` directly from Git:
 }
 ```
 
-Or directly with `python3` from a local clone:
+Or run via `uvx` without installing globally:
 
 ```json
 {
   "mcpServers": {
     "plane": {
-      "command": "python3",
-      "args": ["/path/to/antigravity-plane/server/plane_mcp.py"],
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/hokanosekai/antigravity-plane",
+        "antigravity-plane-mcp"
+      ],
       "env": {
         "PLANE_BASE_URL": "https://plane.example.com",
         "PLANE_API_KEY": "plane_api_...",
@@ -139,10 +187,12 @@ Settings are resolved in order (highest priority first):
 
 ---
 
-## Development & Tests
+## Development
 
 ```bash
-python3 -m unittest discover -s tests -v
+make test    # python3 -m unittest discover -s tests -v
+make lint    # uv run --extra dev ruff check server tests
+make format  # uv run --extra dev ruff format server tests
 ```
 
 ## License

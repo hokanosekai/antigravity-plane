@@ -1,9 +1,11 @@
 {
   "mcpServers": {
     "plane-mcp": {
-      "command": "python3",
+      "command": "uvx",
       "args": [
-        "${PLUGIN_ROOT}/server/plane_mcp.py",
+        "--from",
+        "git+https://github.com/hokanosekai/antigravity-plane",
+        "antigravity-plane-mcp",
         "--data-dir=${PLUGIN_DATA}"
       ]
     }
